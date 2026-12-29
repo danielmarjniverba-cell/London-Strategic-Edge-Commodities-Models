@@ -28,6 +28,9 @@ Update this section when something changes. Track 2 code is in `track2/`: read `
 7. A more complex model must beat the simpler one first.
 8. If a result looks good, look for the bug first. Report a clean "no" as fully as a win.
 9. Back market claims with papers or primary sources.
+10. Measure whether the signal exists at the entry time BEFORE writing any rule. That measurement spends no try and can end the whole idea in an afternoon.
+11. Measure the costs before they decide the verdict. A verdict that flips on an unmeasured spread is not finished.
+12. Several variants of one assumption are one test, not several. Spend one try on the shared assumption first.
 
 ## Volatility model: the plan
 Proposed. Confirm with the user before the first run.
@@ -48,6 +51,7 @@ Proposed. Confirm with the user before the first run.
 - Purge training rows whose labels reach into the test period.
 - HistData gold prices run one hour slow in weeks when Europe and the US disagree on daylight saving, in March 2009 and in 2019-2021 (2022-2025 not checked). On some release days the clock is also a few seconds early. `track2/src/data.py` fixes both.
 - The economic calendar holds later revisions, not first-published numbers, before April 2015. Jobs numbers are fixed with a BLS table, old Core PCE is left out.
+- Uploading a CSV to Drive can convert it to .xlsx and silently reformat it: percent strings become decimals, month labels become dates. Keep a sha256 with each data file and verify after any round trip.
 - "London Strategic Edge" is both this project's name and an outside data vendor. The vendor's prices have holes from October 2024.
 
 ## Repo conventions
