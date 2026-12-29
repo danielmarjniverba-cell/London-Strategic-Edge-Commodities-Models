@@ -2,12 +2,12 @@
 
 Research and backtesting of gold (XAUUSD) trading models. Goal: improve on simply holding gold, proven honestly, then run on demo before any real money.
 
-## Status (2026-12-28)
+## Status (2026-12-29)
 Update this section when something changes. No code has been committed yet.
 
 - **Track 1, swing: paused.** 32 ML ideas tested, none beat holding gold. Baseline: always long with a 3.0x ATR(20) trailing stop. About the same return as holding gold (9.2% vs 9.6% a year, 2009-2026) with a smaller worst dip (-37% vs -44%).
-- **Track 2, intraday news: active, no rule tested yet.** Asks whether gold moves predictably after CPI, Core PCE, NFP, 10Y/30Y auctions and Fed decisions. Waiting on bid/ask data from a Colab download.
-- **Volatility model: approved, not built.** Predicts how much gold will move, not the direction. This is the next build.
+- **Track 2, intraday news: active, no rule tested yet.** Asks whether gold moves predictably after CPI, Core PCE, NFP, 10Y/30Y auctions and Fed decisions. First step: a screen on 2009-2021 prices without spread, which can only rule ideas out. 2022 onward stays unseen until that is done.
+- **Volatility model (HAR) and ML: parked** until the three news rules are finished. One job at a time.
 
 ## Who does what
 - Claude leads: picks methods, writes and tests code, checks results, and challenges the plan when there is a better one.
