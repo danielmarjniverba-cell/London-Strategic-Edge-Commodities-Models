@@ -1,0 +1,8 @@
+{
+  "cost_usd": 0.60,
+  "rules": [
+    {"id": "A1", "kind": "breakout", "start_min": 5, "stop_R": 1.0, "exit_min": 60, "min_surprise": 0, "families": ["NFP", "CPI", "PCE"], "why": "Break of the first 5 minutes' range keeps going", "approved": "2026-12-29, by the user in chat, before any result was seen"},
+    {"id": "B1", "kind": "fade", "start_min": 15, "exit_min": 60, "min_surprise": 0, "families": ["NFP", "CPI", "PCE"], "why": "The first 15 minutes overshoot, then come back", "approved": "2026-12-29, by the user in chat, before any result was seen"},
+    {"id": "C1", "kind": "follow", "start_min": 15, "exit_min": 60, "min_surprise": 1.0, "families": ["NFP", "CPI", "PCE"], "why": "Big surprises are absorbed slowly, so the move continues", "approved": "2026-12-29, by the user in chat, before any result was seen"}
+  ]
+}

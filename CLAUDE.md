@@ -3,10 +3,10 @@
 Research and backtesting of gold (XAUUSD) trading models. Goal: improve on simply holding gold, proven honestly, then run on demo before any real money.
 
 ## Status (2026-12-29)
-Update this section when something changes. No code has been committed yet.
+Update this section when something changes. Track 2 code is in `track2/`: read `track2/README.md` first.
 
 - **Track 1, swing: paused.** 32 ML ideas tested, none beat holding gold. Baseline: always long with a 3.0x ATR(20) trailing stop. About the same return as holding gold (9.2% vs 9.6% a year, 2009-2026) with a smaller worst dip (-37% vs -44%).
-- **Track 2, intraday news: active, no rule tested yet.** Asks whether gold moves predictably after CPI, Core PCE, NFP, 10Y/30Y auctions and Fed decisions. First step: a screen on 2009-2021 prices without spread, which can only rule ideas out. 2022 onward stays unseen until that is done.
+- **Track 2, intraday news: active, screen locked, not run yet.** Asks whether gold moves predictably after CPI, Core PCE and NFP (auctions and Fed decisions come later). `track2/` holds three locked rules, tested on 2009-2021 with an assumed $0.60 cost. That test can rule a rule out, never prove it. 2022 onward stays unseen until then.
 - **Volatility model (HAR) and ML: parked** until the three news rules are finished. One job at a time.
 
 ## Who does what
@@ -49,6 +49,7 @@ Proposed. Confirm with the user before the first run.
 - "London Strategic Edge" is both this project's name and an outside data vendor. The vendor's prices have holes from October 2024.
 
 ## Repo conventions
-- Python. Shared code in `src/`, tests in `tests/`, notebooks for Colab in `notebooks/`, written results in `results/`.
+- Python. Shared code in `src/`, tests in `tests/`, notebooks for Colab in `notebooks/`, written results in `results/`. Code for one track lives in its own folder (`track2/`) with the same folders inside.
+- Never delete or edit `track2/results/trials.csv`. It counts how often the data has been looked at.
 - Test new logic on small made-up data before real data.
 - Never commit API keys, passwords, account balances, personal details or Drive file IDs.
