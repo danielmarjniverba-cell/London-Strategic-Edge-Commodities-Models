@@ -6,8 +6,8 @@ Research and backtesting of gold (XAUUSD) trading models. Goal: improve on simpl
 Update this section when something changes. Track 2 code is in `track2/`: read `track2/README.md` first.
 
 - **Track 1, swing: paused.** 32 ML ideas tested, none beat holding gold. Baseline: always long with a 3.0x ATR(20) trailing stop. About the same return as holding gold (9.2% vs 9.6% a year, 2009-2026) with a smaller worst dip (-37% vs -44%).
-- **Track 2, intraday news: active, screen locked, not run yet.** Asks whether gold moves predictably after CPI, Core PCE and NFP (auctions and Fed decisions come later). `track2/` holds three locked rules, tested on 2009-2021 with an assumed $0.60 cost. That test can rule a rule out, never prove it. 2022 onward stays unseen until then.
-- **Volatility model (HAR) and ML: parked** until the three news rules are finished. One job at a time.
+- **Track 2, intraday news: three rules tested on 2026-12-29, all three ruled out.** Gold reacts to US jobs and CPI news at once, and nothing tradeable is left after 08:45. Details: `track2/results/summary.md`. 3 of 12 tries used on 2009-2021. 2022 onward is still unseen. Do not run the 16-hour bid/ask download for these rules.
+- **Volatility model (HAR): next in line.** Not started. Confirm the plan below with the user before the first run. ML stays parked until HAR beats ATR(20).
 
 ## Who does what
 - Claude leads: picks methods, writes and tests code, checks results, and challenges the plan when there is a better one.
@@ -46,6 +46,8 @@ Proposed. Confirm with the user before the first run.
 - Forward-fill leaks Friday's price into the weekend. `.shift(N)` on trading days is not N calendar days.
 - `NaN > x` is False, so mask the last rows of any forward-looking target.
 - Purge training rows whose labels reach into the test period.
+- HistData gold prices run one hour slow in weeks when Europe and the US disagree on daylight saving, in March 2009 and in 2019-2021 (2022-2025 not checked). On some release days the clock is also a few seconds early. `track2/src/data.py` fixes both.
+- The economic calendar holds later revisions, not first-published numbers, before April 2015. Jobs numbers are fixed with a BLS table, old Core PCE is left out.
 - "London Strategic Edge" is both this project's name and an outside data vendor. The vendor's prices have holes from October 2024.
 
 ## Repo conventions
