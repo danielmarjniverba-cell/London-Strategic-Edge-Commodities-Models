@@ -14,8 +14,8 @@ Update this section when something changes. No code has been committed yet.
 - The user reviews, approves decisions and runs Colab notebooks. Use plain words and short replies, and say what is about to happen before a big step.
 
 ## Where work runs
-- **Here:** building and testing code, and backtests that finish in minutes.
-- **Colab:** long downloads, and anything needing hours. Hand over a notebook and explain what it does, how long it takes and what can go wrong.
+- **Here:** building and testing code, and every backtest that fits the data Claude can reach. Default to here.
+- **Colab:** only two jobs. Reading Drive files over 10 MB, which the connector refuses or silently truncates, and downloads running for hours. Hand over a notebook and explain what it does, how long it takes and what can go wrong.
 - **Google Drive:** price data and large outputs. Never commit data files to this repo.
 
 ## Testing rules: fixed, never relax after seeing results
