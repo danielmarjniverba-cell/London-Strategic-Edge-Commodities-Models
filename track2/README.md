@@ -2,6 +2,8 @@
 
 Question: when US jobs (NFP) or inflation numbers (CPI, Core PCE) come out at 08:30 New York, can a simple rule trade gold in the hour after and make money?
 
+**Answer, 2026-12-29: no. All three rules below are ruled out.** Gold moves on the news at once and nothing is left after 08:45. Numbers: `results/summary.md`. 3 of 12 tries used.
+
     python src/run.py check                  # data audit, safe: shows no profit or direction
     python -m pytest -q tests                # tests on made-up prices, safe
     python src/run.py list                   # rules, and how many tries are used
@@ -60,5 +62,5 @@ Add a NEW entry to `rules.json` (A2, B2 ...). Never edit one that has been run. 
 
 ## Known limits
 - Prices are bid only, so the spread is an assumption.
-- C1 has only 137 trades. It would catch a useful edge a little over half the time, so a fail there means "not proven", not "bad".
+- C1 has only 137 trades and would catch a useful edge only a little over half the time. In the first run it did not just miss: it lost before cost.
 - Medium news such as housing starts is not in the calendar, so a few "ordinary" days are not fully quiet.
