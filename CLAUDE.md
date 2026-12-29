@@ -1,0 +1,54 @@
+# XAUUSD models
+
+Research and backtesting of gold (XAUUSD) trading models. Goal: improve on simply holding gold, proven honestly, then run on demo before any real money.
+
+## Status (2026-12-28)
+Update this section when something changes. No code has been committed yet.
+
+- **Track 1, swing: paused.** 32 ML ideas tested, none beat holding gold. Baseline: always long with a 3.0x ATR(20) trailing stop. About the same return as holding gold (9.2% vs 9.6% a year, 2009-2026) with a smaller worst dip (-37% vs -44%).
+- **Track 2, intraday news: active, no rule tested yet.** Asks whether gold moves predictably after CPI, Core PCE, NFP, 10Y/30Y auctions and Fed decisions. Waiting on bid/ask data from a Colab download.
+- **Volatility model: approved, not built.** Predicts how much gold will move, not the direction. This is the next build.
+
+## Who does what
+- Claude leads: picks methods, writes and tests code, checks results, and challenges the plan when there is a better one.
+- The user reviews, approves decisions and runs Colab notebooks. Use plain words and short replies, and say what is about to happen before a big step.
+
+## Where work runs
+- **Here:** building and testing code, and backtests that finish in minutes.
+- **Colab:** long downloads, and anything needing hours. Hand over a notebook and explain what it does, how long it takes and what can go wrong.
+- **Google Drive:** price data and large outputs. Never commit data files to this repo.
+
+## Testing rules: fixed, never relax after seeing results
+1. Write the mechanics, thresholds, number of tries and pass bar before looking at results.
+2. Every trading rule must beat both always-long over the same window and the same rule on ordinary days at the same clock time.
+3. Score trading rules in money after costs, never in accuracy. Enter at ask, exit at bid.
+4. Count every variant tried and correct for it. Target a t-score near 3.
+5. Bootstrap by event or day, not by minute. Releases in the same minute are one event.
+6. Fed decisions stay sealed. Run them once, at the end.
+7. A more complex model must beat the simpler one first.
+8. If a result looks good, look for the bug first. Report a clean "no" as fully as a win.
+9. Back market claims with papers or primary sources.
+
+## Volatility model: the plan
+Proposed. Confirm with the user before the first run.
+- Target: next-day realized volatility from 5-minute returns. Second target: the 60 minutes after a release.
+- Ladder, each step must beat the one before: ATR(20), then HAR on log volatility, then HAR plus calendar flags known in advance, then LightGBM.
+- Rolling refit on past data only. Score with QLIKE and squared error, with a Diebold-Mariano test. Keep the last 2 years sealed until the end.
+- If HAR does not beat ATR(20), stop. No deep learning.
+- Data: HistData 1-minute bars 2009-2025. Verify the file clock against known release times before using it.
+
+## Data traps already paid for
+- Never compare timezone-aware with naive timestamps: it silently matches nothing. Store UTC. Match event times in New York time, because of daylight saving.
+- Dukascopy URL months are zero-based (January = 00). XAUUSD prices are divided by 1000. Respect its rate limits.
+- When removing duplicates, keep the row that has ticks, not the first row.
+- Resample hour by hour, and keep empty minutes visible.
+- 5-6 pm New York, weekends and holidays are closed market, not missing data.
+- Forward-fill leaks Friday's price into the weekend. `.shift(N)` on trading days is not N calendar days.
+- `NaN > x` is False, so mask the last rows of any forward-looking target.
+- Purge training rows whose labels reach into the test period.
+- "London Strategic Edge" is both this project's name and an outside data vendor. The vendor's prices have holes from October 2024.
+
+## Repo conventions
+- Python. Shared code in `src/`, tests in `tests/`, notebooks for Colab in `notebooks/`, written results in `results/`.
+- Test new logic on small made-up data before real data.
+- Never commit API keys, passwords, account balances, personal details or Drive file IDs.
