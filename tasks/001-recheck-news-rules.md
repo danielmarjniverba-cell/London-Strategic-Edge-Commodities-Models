@@ -24,4 +24,4 @@ Status: DONE 2026-12-30, pass bar met. Used 0 tries. One harmless bug found, lis
 
 **Bug: `fix_clock` in `track2/src/data.py` wrongly moves 16-27 March 2009 by an hour.** The file's clock is right there: the daily break sits at 17:00 as in April 2009, and the Fed announcement of 18 March 2009 shows at 14:17. The 2019-2021 shift is right.
 - Effect on the verdicts: none. Those days are in the 20-day warm-up. All three rules give the same trades and the same profit without the wrong shift. Only the ordinary-day average moves, by at most 0.0005 R.
-- Not fixed, because changed code counts as a new try. Two tests expect the wrong shift. Fix it before this loader is used for anything new, task 003 included.
+- Not fixed, because changed code counts as a new try. One test case expects the wrong shift (2009-03-20). Fix it before this loader is used for anything new, task 003 included.
