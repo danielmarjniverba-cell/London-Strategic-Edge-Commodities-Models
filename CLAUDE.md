@@ -6,9 +6,9 @@ Research and backtesting of gold (XAUUSD) trading models. Goal: improve on simpl
 Update this section when something changes. Track 2 code is in `track2/`: read `track2/README.md` first.
 
 - **Track 1, swing: paused.** 32 ML ideas tested, none beat holding gold. Baseline: always long with a 3.0x ATR(20) trailing stop. About the same return as holding gold (9.2% vs 9.6% a year, 2009-2026) with a smaller worst dip (-37% vs -44%).
-- **Track 2, intraday news: closed.** Three rules tested on 2026-12-29, all three ruled out. US jobs and CPI surprises move gold at once, and after 08:45 New York they no longer predict its direction. Details: `track2/results/summary.md`. 3 of 12 tries used on 2009-2021, 9 left. 2022 onward is still unseen. Do not run the 16-hour bid/ask download for these rules.
+- **Track 2, intraday news: closed.** Three rules tested on 2026-12-29, none passed. A1 and C1 are ruled out. B1 loses at the measured spread (about $0.35, it needs $0.21), but its fair label is "not proven". US jobs and CPI surprises move gold at once, and after 08:45 New York they no longer predict its direction. Details: `track2/results/summary.md`. 3 of 12 tries used on 2009-2021, 9 left. 2022 onward is still unseen. Do not run the 16-hour bid/ask download for these rules.
 - **Next job: not decided.** The user has a new idea to bring first. The volatility model (HAR) is drafted in `tasks/003-volatility-model.md` and waits for a yes. ML stays parked until HAR beats ATR(20).
-- **Open tasks:** `tasks/README.md`. 001 is done: the news result stands, with one harmless clock bug. 002 is built and waits for its run.
+- **Open tasks:** `tasks/README.md`. 001 is done: the news result stands, with one harmless clock bug. 002 is done: prices agree with Dukascopy from 2014, but 2009-2013 fail the bar on 1-minute moves.
 
 ## Who does what
 - Claude leads: picks methods, writes and tests code, checks results, and challenges the plan when there is a better one.
@@ -47,6 +47,7 @@ Plan, tries and pass bar: `tasks/003-volatility-model.md`. Draft, needs the user
 - `NaN > x` is False, so mask the last rows of any forward-looking target.
 - Purge training rows whose labels reach into the test period.
 - HistData gold prices run one hour slow in weeks when Europe and the US disagree on daylight saving, in 2019-2021 (2022-2025 not checked). On some release days the clock is also a few seconds early. `track2/src/data.py` handles both, but it also shifts 16-27 March 2009, which is wrong: see `tasks/001-recheck-news-rules.md`. Harmless for the news rules, fix it before any new use.
+- HistData 1-minute moves in 2009-2013 do not match Dukascopy well (correlation 0.72 to 0.95), 5-minute moves do much better. In 2019-2021 the two are identical on every morning checked, so Dukascopy is not a second source there.
 - The economic calendar holds later revisions, not first-published numbers, before April 2015. Jobs numbers are fixed with a BLS table, old Core PCE is left out.
 - Opening a CSV in Excel and saving it as .xlsx changes the values: percent strings become decimals, month labels become dates. Upload the CSV itself, and keep a sha256 with each data file.
 - "London Strategic Edge" is both this project's name and an outside data vendor. The vendor's prices have holes from October 2024.

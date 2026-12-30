@@ -33,7 +33,7 @@ Strong data pushes gold down, as expected, so the clock, the prices and the surp
 
 ## How firm is it
 - A1 and C1 lose even with zero cost. No better spread data can save them.
-- B1 is the closest call. Its verdict depends on the assumed cost: at $0.45 it still loses on average (-0.09 R) but would read NOT PROVEN. It needs a spread under $0.21.
+- B1 is the closest call. Its verdict depends on the assumed cost: at $0.45 it still loses on average (-0.09 R) but would read NOT PROVEN. It needs a spread under $0.21. Measured later on 25 jobs mornings (`tasks/002-price-cross-check.md`): about $0.35. So B1 still loses on average, but the fair label is NOT PROVEN, not RULED OUT.
 - C1 has only 137 trades and would catch a useful edge about 56% of the time. But it did not just miss: it lost before cost.
 - Not tested: entries before 08:35, exits after 09:30, auctions, Fed decisions.
 
