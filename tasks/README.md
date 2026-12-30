@@ -4,8 +4,8 @@ Decisions are made with the user in chat and arrive here as short tasks: what to
 
 | Task | Status | Tries it uses |
 |---|---|---|
-| [001 Re-check the news-rules test](001-recheck-news-rules.md) | READY | 0 |
-| [002 Check the prices against a second source](002-price-cross-check.md) | READY, needs a Colab run by the user | 0 |
+| [001 Re-check the news-rules test](001-recheck-news-rules.md) | DONE, the result stands | 0 |
+| [002 Check the prices against a second source](002-price-cross-check.md) | BUILT, not run yet | 0 |
 | [003 Volatility model](003-volatility-model.md) | DRAFT, waits for the user's yes | its own 3 |
 
 The user may bring a new idea first. It gets its own task file.
